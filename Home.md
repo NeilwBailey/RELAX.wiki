@@ -1,4 +1,4 @@
-**RELAX (The Reduction of Electroencephalographic Artifacts) **is an EEG artifact reduction toolbox. It cleans eye blinks and movements, muscle activity, and all other types of artifacts common in EEG data.
+**RELAX (The Reduction of Electroencephalographic Artifacts) ** is an EEG artifact reduction toolbox. It cleans eye blinks and movements, muscle activity, and all other types of artifacts common in EEG data.
 
 If you use RELAX in your work, please cite the following manuscripts:
 
