@@ -45,4 +45,21 @@ _Single Channel Kurtosis:_ Similar to the previous metric, this checks the distr
 
 _All Channel Kurtosis:_ Similar to the previous metric, this checks the kurtosis of voltages found in the epoch, but instead of just checking at each single electrode, this threshold checks the distribution across voltage values from all electrodes. If the kurtosis across all electrodes is higher than the value set here, the 1s period is marked as containing an extreme artifact, and is to be rejected.
 
-_MAD from median voltage shift:_ 
+_MAD from median voltage shift:_ Calculates the Median and the Median Absolute Deviation (MAD) of max - min voltages for each electrode across all epochs. This threshold sets the multiplier of the MAD of the voltage shift within an epoch that an epoch has to be away from the median before being marked as bad.
+
+_MAD from median voltage shift in blink affected epochs:_ The same as above, but this threshold is applied specifically to blink affected epochs. Blinks contain large voltage shifts compared to the typical data, so RELAX does not include blink affected epochs when setting the threshold above (so as to not bias that threshold), and blink affected epochs are tested for extreme outlying data separately. As such, a smaller threshold is used, for example our default is 8. 8 MADs from the median of blink affected epochs is unlikely to be a blink, so should still be rejected as bad.
+
+_Log frequency log power slope for detecting drift threshold:_ EEG data produced by brain activity follows a 1/f distribution (so that lower frequencies produce more power than higher frequencies). Slope values of brain activity typically range from -2.5 to -0.8. A very negative value indicates very high power in the very low frequencies, and minimal power in other frequencies. In our experience, slopes < -4 reflect just voltage drift with no neural activity, so we have set these to be excluded.
+
+### MWF Delay Period
+The Multiple Wiener Filter (MWF) is a spatial and temporal filter simultaneously. To achieve this, the spatial filter for both the clean and artifact period templates is applied with a temporal delay for X number of consecutive samples, both before and after a specific timepoint. The delay period specifies how many samples (so how many timepoints in your data are taken into account when performing the MWF cleaning). When data is sampled at 1000Hz, a delay period of 8 means that 8ms ahead and 8ms behind of each data point is taken into account when constructing the MWF to clean the data of artifacts.
+
+### Use MWF to clean:
+Sets the different types of artifacts to be cleaned with MWF. Note that RELAX was only tested using MWF to clean all three types of artifacts listed here, or with none of these artifacts cleaned (and just relying on wICA to clean the artifacts).
+
+### Clean Artifacts with ICA?
+You can set RELAX to perform no independent component analysis (ICA), to subtract artefactual ICA components detected by ICLabel, or to reduce the main signal in the artifact component (which is assumed to reduce the artifact part of the component, but not the neural activity mixed into the component) using wavelet enhanced ICA (wICA).
+
+### ICA Method:
+Which ICA algorithm you would like to use if performing ICA. We found the Infomax (using cudaICA) performed the best, but not by much. If cudaICA can be installed, this is probably optimal, but if not, fastica_symm is fast and nearly as good. Instructions for installing cudaICA can be found at: https://sccn.ucsd.edu/wiki/Makoto%27s_useful_EEGLAB_code#By_using_CUDAICA_.2811.2F20.2F2021_updated:_Thank_you_Ugo.2C_Yunhui.2C_and_John.21.29 (warning, this can be difficult).
+
