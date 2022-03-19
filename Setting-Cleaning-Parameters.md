@@ -61,5 +61,31 @@ Sets the different types of artifacts to be cleaned with MWF. Note that RELAX wa
 You can set RELAX to perform no independent component analysis (ICA), to subtract artefactual ICA components detected by ICLabel, or to reduce the main signal in the artifact component (which is assumed to reduce the artifact part of the component, but not the neural activity mixed into the component) using wavelet enhanced ICA (wICA).
 
 ### ICA Method:
-Which ICA algorithm you would like to use if performing ICA. We found the Infomax (using cudaICA) performed the best, but not by much. If cudaICA can be installed, this is probably optimal, but if not, fastica_symm is fast and nearly as good. Instructions for installing cudaICA can be found at: https://sccn.ucsd.edu/wiki/Makoto%27s_useful_EEGLAB_code#By_using_CUDAICA_.2811.2F20.2F2021_updated:_Thank_you_Ugo.2C_Yunhui.2C_and_John.21.29 (warning, this can be difficult).
+Which ICA algorithm you would like to use if performing ICA. We found the Infomax (using cudaICA) performed the best, but not by much. If cudaICA can be installed, this is probably optimal, but if not, fastica_symm is fast and nearly as good. Instructions for installing cudaICA can be found at: https://sccn.ucsd.edu/wiki/Makoto%27s_useful_EEGLAB_code section 24.3 (warning, this can be difficult).
+
+### Does the data contain blinks?
+Sets the likelihood that the data contains blinks. If the data is likely to contain blinks, RELAX will attempt to find and mark them so that outlier detection sections can be adjusted based on the presence of these blinks. If the data is less likely to contain blinks, RELAX will check for them, but will continue with cleaning without marking them if it cannot find them.
+
+### Blink affected electrodes:
+Specifies which electrodes will have been affected by blinks. Set frontal electrodes near the eyes here. These electrodes are averaged then voltage deviations in this average exceeding a certain threshold are marked as blinks.
+
+### Left and Right sided HEOG electrodes:
+Specifies horizontal eye movement affected electrodes. Specify these in order from most preferred to least preferred. Because these electrodes are also commonly affected by muscle activity, they are more often removed than other electrodes. Specifying a reasonable list of these electrodes allows RELAX to move to using the next electrode on the list if the first electrode in the list is not available. RELAX checks whether voltages at each of these electrodes shifts by 2 MAD from the median, with voltage shifts in the opposite direction on the opposite side of the head. If this threshold is exceeded for a certain amount of time, the period is marked as containing a horizontal eye movement.
+
+### Log frequency log power slope muscle artifact threshold for MWF cleaning:
+If the log frequency log power slope within each 1s period is more positive than this threshold, the 1s period is marked as containing muscle activity to be included in the muscle artifact template for MWF cleaning. -0.59 was the threshold above which almost no data were found from participants who had their scalp paralysed, but considerable data from typical EEG recordings showed slopes above this value (so this threshold may mark some data as containing muscle activity when it does not, but very little, while catching almost all muscle activity). -0.31 was the threshold above which absolutely no data was found from participants who had their scalp paralysed, so using this threshold would mean no false positive marking of muscle activity, but would also likely miss some muscle activity when it was present.
+
+### Max proportion marked as muscle for MWF cleaning:
+If more than this proportion of the data is marked as containing muscle activity above the preceding threshold, only the most severely affected data up to this proportion is included as artifact in the MWF cleaning template. This is to ensure the MWF cleaning has enough artifact and clean periods of data to create a robust template. Using a higher value may be desirable to ensure all the muscle is cleaned. However, this runs the risk of cleaning neural data out of the signal as well, if there are patterns of neural activity that are only found in the periods containing muscle activity (since these periods will fall into the MWF artifact mask, and as such will be used as an example of what to clean from the data by the MWF).
+
+### Single electrode drift threshold for MWF cleaning:
+When performing the horizontal eye movement and voltage drift cleaning step with the MWF, if data in a 1s period shows a voltage shift of more than this value MAD from the median, it is marked as showing a voltage drift artifact to be cleaned. This may be unlikely to be necessary in data that is high pass filtered at 1Hz.
+
+### Max proportion marked as drift for MWF cleaning:
+If more than this proportion of the data is marked as containing voltage drift above the preceding threshold, only the most severely affected data up to this proportion is included as artifact in the MWF cleaning template. This is to ensure the MWF cleaning has enough artifact and clean periods of data to create a robust template. Using a higher value may be desirable to ensure all the drift is cleaned. However, this runs the risk of cleaning neural data out of the signal as well, if there are patterns of neural activity that are only found in the periods containing voltage drift (since these periods will fall into the MWF artifact mask, and as such will be used as an example of what to clean from the data by the MWF). If data contains more than 30% drift, it should perhaps be excluded from analysis in any case.
+
+
+
+
+
 
