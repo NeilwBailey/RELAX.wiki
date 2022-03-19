@@ -1,3 +1,5 @@
+## Setting Cleaning Parameters
+
 When you select "Preprocess EEG data", RELAX allows you to set a number of parameters for use while cleaning the data.
 
 Please note that the default parameters were rigorously tested in our studies of RELAX's EEG cleaning performance, and determined to be optimal for the widest range of applications. Unless you have a specific justification for using other settings, we recommend using the default parameters.
