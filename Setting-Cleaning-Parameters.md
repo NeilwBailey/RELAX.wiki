@@ -28,10 +28,21 @@ Specify the frequency at which your power mains oscillates, so this frequency ca
 RELAX removes electrodes if they contain extreme outlying artifacts for more than a certain proportion of the data. However, if you remove too many electrodes from the data, your analysis will be adversely affected. We set a default of removing at most 20% of the total electrodes. However, you can alter this value here.
 
 ### Extreme noise proportion electrode deletion threshold
-RELAX uses multiple methods to detect extreme artifacts (which suggest that even with cleaning, the neural activity would not be analyzable). These are explained in detail in our publication. This setting allows the user to specify what proportion of the total data from each electrode should be marked as an extreme outlier (cumulative across all outlier detection methods) before an electrode is deleted.
+RELAX uses multiple methods to detect extreme artifacts (which suggest that even with cleaning, the neural activity would not be analyzable). These are explained in detail in our publication (and their thresholds are set in a lower section). This setting allows the user to specify what proportion of the total data from each electrode should be marked as an extreme outlier (cumulative across all outlier detection methods) before an electrode is deleted.
 
 ### Muscle noise proportion electrode deletion threshold
 After the step where electrodes are deleted if they contain too many extreme artifacts, you can also mark electrodes for deletion if more than a certain proportion of the data are contaminated by muscle activity. This can help the Multiple Wiener Filtering (MWF) performance, as MWF performs best if clean periods of the data can be identified (and sometimes with multiple electrodes showing extended periods of muscle activity, clean periods can be difficult to find).
 
-### Extreme Outlier Detection Thresholds:
-_Absolute Voltage Shift:_ 
+### Extreme Outlier Detection Thresholds, applied to each 1s period:
+
+These thresholds are set for RELAX to first check which electrodes should be deleted as bad, then which periods of the data should be rejected as bad.
+
+_Absolute Voltage Shift:_ If the maximum voltage minus the minimum voltage within a 1s period exceeds this value, the 1s period is marked as containing an extreme artifact, and is to be rejected.
+
+_Improbable Voltage Distribution:_ This checks the probability of the distribution of voltages found in the epoch (like a histogram of the frequency of each voltage). If the distribution of voltages is more standard deviations from the mean than the value set here, the 1s period is marked as containing an extreme artifact, and is to be rejected.
+
+_Single Channel Kurtosis:_ Similar to the previous metric, this checks the distribution of voltages found in the epoch (like a histogram of the frequency of each voltage), but instead of looking at the distribution, it checks the kurtosis (how sharp the peak of the bell curve is). If the kurtosis in any single channel is higher than the value set here, the 1s period is marked as containing an extreme artifact, and is to be rejected.
+
+_All Channel Kurtosis:_ Similar to the previous metric, this checks the kurtosis of voltages found in the epoch, but instead of just checking at each single electrode, this threshold checks the distribution across voltage values from all electrodes. If the kurtosis across all electrodes is higher than the value set here, the 1s period is marked as containing an extreme artifact, and is to be rejected.
+
+_MAD from median voltage shift:_ 
