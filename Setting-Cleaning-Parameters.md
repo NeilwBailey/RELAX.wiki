@@ -70,7 +70,7 @@ Sets the likelihood that the data contains blinks. If the data is likely to cont
 Specifies which electrodes will have been affected by blinks. Set frontal electrodes near the eyes here. These electrodes are averaged then voltage deviations in this average exceeding a certain threshold are marked as blinks.
 
 ### Left and Right sided HEOG electrodes:
-Specifies horizontal eye movement affected electrodes. Specify these in order from most preferred to least preferred. Because these electrodes are also commonly affected by muscle activity, they are more often removed than other electrodes. Specifying a reasonable list of these electrodes allows RELAX to move to using the next electrode on the list if the first electrode in the list is not available. RELAX checks whether voltages at each of these electrodes shifts by 2 MAD from the median, with voltage shifts in the opposite direction on the opposite side of the head. If this threshold is exceeded for a certain amount of time, the period is marked as containing a horizontal eye movement.
+Specifies horizontal eye movement affected electrodes. Specify these in order from most preferred to least preferred. Because these electrodes are also commonly affected by muscle activity, they are more often removed than other electrodes. Specifying a reasonable list of these electrodes allows RELAX to move to using the next electrode on the list if the first electrode in the list is not available. RELAX checks whether voltages at each of these electrodes shifts by X MAD from the median (set below), with voltage shifts in the opposite direction on the opposite side of the head. If this threshold is exceeded for a certain amount of time, the period is marked as containing a horizontal eye movement.
 
 ### Log frequency log power slope muscle artifact threshold for MWF cleaning:
 If the log frequency log power slope within each 1s period is more positive than this threshold, the 1s period is marked as containing muscle activity to be included in the muscle artifact template for MWF cleaning. -0.59 was the threshold above which almost no data were found from participants who had their scalp paralysed, but considerable data from typical EEG recordings showed slopes above this value (so this threshold may mark some data as containing muscle activity when it does not, but very little, while catching almost all muscle activity). -0.31 was the threshold above which absolutely no data was found from participants who had their scalp paralysed, so using this threshold would mean no false positive marking of muscle activity, but would also likely miss some muscle activity when it was present.
@@ -84,8 +84,15 @@ When performing the horizontal eye movement and voltage drift cleaning step with
 ### Max proportion marked as drift for MWF cleaning:
 If more than this proportion of the data is marked as containing voltage drift above the preceding threshold, only the most severely affected data up to this proportion is included as artifact in the MWF cleaning template. This is to ensure the MWF cleaning has enough artifact and clean periods of data to create a robust template. Using a higher value may be desirable to ensure all the drift is cleaned. However, this runs the risk of cleaning neural data out of the signal as well, if there are patterns of neural activity that are only found in the periods containing voltage drift (since these periods will fall into the MWF artifact mask, and as such will be used as an example of what to clean from the data by the MWF). If data contains more than 30% drift, it should perhaps be excluded from analysis in any case.
 
+### Horizontal eye movement threshold for MWF cleaning:
+How many MAD from the median in voltage shift should both horizontal eye movement affected electrodes show (in the opposite direction from one another) before these are marked as containing horizontal eye movements.
 
+### File numbers to process this session:
+If you only want to process a few files from the "all data" folder, set these values, and RELAX will just process the selection of your files that you set (from the first file you set in the list to the last you set).
 
+### Compute Metrics?
+Set this to compute metrics, on either raw data or the cleaned data or both (this adds time to your algorithm, but not much, and these can be useful to report in your supplementary materials to characterize how your data might have been affected by artifacts or how effective the cleaning was).
 
-
+### Save intermediate steps
+This sets RELAX to save files after the extreme artifact rejection only, or after the first, second, and third round of MWF cleaning. It can be useful to help with debugging if necessary.
 
