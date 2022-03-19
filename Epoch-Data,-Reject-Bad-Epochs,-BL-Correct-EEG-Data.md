@@ -2,6 +2,8 @@ Once you have cleaned the EEG data, you can epoch the data (either around your t
 
 As with the data preprocessing step, RELAX has a number of parameters that can be set when epoching the data:
 
+![RELAX_Epoching_Menu](https://user-images.githubusercontent.com/26864768/159119930-21f62c95-6622-43e1-b2dd-9dca5ae00e6f.jpg)
+
 ### Cleaned data folder:
 Specify the folder where your cleaned data is saved. RELAX will load this data for epoching.
 
@@ -29,3 +31,27 @@ You can select the regression baseline correction method here (recommended). Thi
 You can also choose no baseline subtraction (this might be used when no voltage drift is expected, for example if you have high-pass filtered the data at 1Hz).
 
 You can also choose a traditional subtraction baseline correction method (where the mean voltage from the baseline period from each electrode is subtracted from the voltage at all points in the active period). However, subtraction baseline correction transposes the inverse of the baseline topography into the active period, and in our experience can either create false positives or false negatives, and as such this is not recommended.
+
+### Baseline correction window:
+The specific window you want to average across and remove the influence of in the active period in the data.
+
+### Regression BL correction design:
+Number of within subject factors in your experimental design. For example, in our study we had participants complete an emotional Go Nogo task. So this design has two factors: Factor 1: Go vs Nogo. Factor 2: happy vs sad. As such, we would specify "2" in this box.
+
+If participants had just performed a Go Nogo task, it would be a single factor: Go vs Nogo. As such, we would specify "1" in this box.
+
+Alternatively, it could be a simple response task, where participants heard just a single tone, and pressed a button in response to that tone (with comparisons only made between groups). In this case, we would specify "0" in this box (no factors).
+
+Note that for more than 2 levels at any factor, or for more complicated designs than 2 x 2 (for example, 2 x 2 x 2 designs), mixed linear modelling should be used to baseline correct the data instead of regressions. Although we hope to make this available in future updates, it is not available in RELAX yet (or in any EEGLAB / MATLAB functions as far as we are aware). Alday (2019) does report the implementation of this approach, coded in Python.
+
+### Triggers to include in factor 1 level 1 and factor 2, level 1:
+In these boxes, the user should specify all triggers to include in level 1 of each of the factors. All triggers that are not listed for level 1 will be included in level 2 of that factor. So to achieve an orthogonal 2 x 2 design, with our Go Nogo task, factor 1 level 1 included all the Go triggers (HappyGo and SadGo). That meant that factor 1, level 2 would include all the Nogo trials (HappyNogo, SadNogo). Factor 2 level 1 would include all the happy trials (HappyGo and HappyNogo), which meant that factor 2 would include all the other trials (SadGo and SadNogo). Hopefully it is clear how this will create a 2 x 2 design, with factor 1 having 2 levels (Go vs Nogo), and factor 2 having 2 levels (happy vs sad), and the interaction being testable.
+
+If only 1 factor is used, only include triggers in the box for factor 1. If no factors are used, leave these boxes blank.
+
+Including the triggers in the regression design allows the regression to subtract the influence of the mean baseline period from the variability of the active data, while preserving the influence of the different conditions within the experimental design. Best of all, this method does not transpose the inverse of the topography from the baseline period onto the active period (as is the case for subtraction BL correction).
+
+### Epoch rejection thresholds
+These parameters can be set to reject epochs that show outlier distributions, kurtosis, or absolute voltages even after the data has been cleaned. Note that we wonder if the absolute voltage threshold of 60 microvolts might be too stringent (perhaps catching some alpha activity), and suggest that perhaps 80 microvolts would be better.
+
+Also note that you can select whether to reject epochs that are still contaminated by muscle here (or not), and select the slope threshold. If you are performing a study where it is vital to exclude muscle activity (for example, looking at gamma oscillations), then this might be important. Otherwise, it might be worth checking how severe the muscle artifacts are from the cleaning metrics provided by the preprocessing function. If they are not severe, it might be better not to risk deleting useful data.
