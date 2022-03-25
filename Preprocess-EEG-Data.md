@@ -17,7 +17,7 @@ Here you should specify the folder where the raw data you want to clean is locat
 If you would like to clean only one file, specify the file name (including the .set) here. Otherwise, RELAX will clean multiple files.
 
 ### Cap Location File
-Here you should specify the file that contains the EEG coordinates that match your EEG cap.
+Here you should specify the file that contains the EEG coordinates that match your EEG cap. If the correct electrode locations are already in your EEG files, you can leave this blank.
 
 ### Electrodes to Exclude
 EEG data are commonly recorded with extra electrodes (for example EOG electrodes, mastoid electrodes, ECG electrodes). Here you should list the electrodes that you do not want to include in the cleaning. Note that RELAX was not designed to include EOG (eye) electrodes or ECG electrodes, so these should be removed. Mastoid / earlobe electrodes were also not included when RELAX was designed. We note that ICLabel was not trained on data that included mastoid / earlobe electrodes, so while we suspect RELAX would cope with these electrodes, it may reduce performance, and we recommend removing all but scalp electrodes unless absolutely necessary.
