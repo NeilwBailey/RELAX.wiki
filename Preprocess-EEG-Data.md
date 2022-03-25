@@ -4,7 +4,7 @@ When you select "Preprocess EEG data", RELAX allows you to set a number of param
 
 Please note that the default parameters were rigorously tested in our studies of RELAX's EEG cleaning performance, and determined to be optimal for the widest range of applications. Unless you have a specific justification for using other settings, we recommend using the default parameters.
 
-Also note that you can set these parameters and run RELAX from within a MATLAB script, by opening the template "RELAX_SET_PARAMETERS_AND_RUN.m". This method enables you to access more options in addition to those found in the GUI (this may not be necessary, and is recommended only for more individuals who are more experienced with MATLAB and EEG preprocessing).
+Also note that you can set these parameters and run RELAX from within a MATLAB script, by opening the template "RELAX_SET_PARAMETERS_AND_RUN.m". This method enables you to access more options in addition to those found in the GUI (this may not be necessary, and is recommended only for individuals who are more experienced with MATLAB and EEG preprocessing).
 
 The image below depicts the parameter setting window available prior to running RELAX, with an explanation for each of the parameters provided below:
 
