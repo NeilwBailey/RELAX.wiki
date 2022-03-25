@@ -20,7 +20,7 @@ This will tell RELAX how many seconds of data between each trigger that it inser
 If you have data recorded during a behavioural/cognitive task, you will hopefully have triggers embedded into your data. Insert the trigger labels here and data will be epoched around these labels.
 
 ### Period to epoch:
-Set the time period around the trigger to epoch (-0.5 to 1 second around triggers for studies of ERPs is typical. Longer periods can be important if computing power in lower frequencies or performing connectivity analyses).
+Set the time period around the trigger to epoch in seconds (-0.5 to 1 seconds around triggers for studies of ERPs is typical. Longer periods can be important if computing power in lower frequencies or performing connectivity analyses).
 
 ### Remove other triggers:
 Set this to yes to delete all triggers other than those you have listed in the previous option. If you are using RELAX's regression baseline correction approach, this is necessary for valid function.
@@ -33,7 +33,7 @@ You can also choose no baseline subtraction (this might be used when no voltage 
 You can also choose a traditional subtraction baseline correction method (where the mean voltage from the baseline period from each electrode is subtracted from the voltage at all points in the active period). However, subtraction baseline correction transposes the inverse of the baseline topography into the active period, and in our experience can either create false positives or false negatives, and as such this is not recommended.
 
 ### Baseline correction window:
-The specific window you want to average across and remove the influence of in the active period in the data.
+The specific baseline period you want to average across and remove the influence of in the active period in the data. Note that this is set in milliseconds, unlike the epoch length option earlier. It is also important to note that this entire window must be within the time periods available in your epoch, otherwise the baseline correction will replace all of your data with NaNs.
 
 ### Regression BL correction design:
 Number of within subject factors in your experimental design. For example, in our study we had participants complete an emotional Go Nogo task. So this design has two factors: Factor 1: Go vs Nogo. Factor 2: happy vs sad. As such, we would specify "2" in this box.
