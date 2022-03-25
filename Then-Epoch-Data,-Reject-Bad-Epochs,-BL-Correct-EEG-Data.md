@@ -2,7 +2,8 @@ Once you have cleaned the EEG data, you can epoch the data (either around your t
 
 As with the data preprocessing step, RELAX has a number of parameters that can be set when epoching the data:
 
-![RELAX_Epoching_Menu](https://user-images.githubusercontent.com/26864768/159119930-21f62c95-6622-43e1-b2dd-9dca5ae00e6f.jpg)
+![RELAX_Epoching_Menu](https://user-images.githubusercontent.com/26864768/160067743-8dd5a9fe-d27a-4f0f-88b2-06a058ed2d61.jpg)
+
 
 ### Cleaned data folder:
 Specify the folder where your cleaned data is saved. RELAX will load this data for epoching.
