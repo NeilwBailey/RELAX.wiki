@@ -16,6 +16,8 @@ And a few optional dependencies:
 2) FastICA: http://research.ics.aalto.fi/ica/fastica/code/dlcode.shtml and unzip into your EEGLAB plugins folder (you can use RELAX without installing this FastICA if you do not wish to use wICA or ICA to clean your data, or you would prefer to use another ICA algorithm).
 3) AMICA or cudaICA. AMICA is slow, but previous research has demonstrated it to be more effective at detecting dipolar independent components than other ICA methods. Our research did not show it was advantageous to use for cleaning however. We recommend installing it from the EEGLAB extension menu. cudaICA is a very fast version of the extended infomax ICA algorithm. We found it to be the best performer out of the ICA algorithms, but it can be difficult to install and requires an NVidia graphics card. Instructions for installing it can be found at: https://sccn.ucsd.edu/wiki/Makoto%27s_useful_EEGLAB_code
 
+### Running RELAX
+
 Once RELAX is in the EEGLAB plugins folder, you should be able to access the RELAX functions from the EEGLAB menu as per the image below:
 
 ![RELAX_Menu_Location](https://user-images.githubusercontent.com/26864768/159115821-2aa6f369-93ed-4013-af28-8226e41ac657.jpg)
