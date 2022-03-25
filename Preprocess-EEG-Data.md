@@ -92,7 +92,7 @@ If more than this proportion of the data is marked as containing voltage drift a
 How many MAD from the median in voltage shift should both horizontal eye movement affected electrodes show (in the opposite direction from one another) before these are marked as containing horizontal eye movements.
 
 ### File numbers to process this session:
-If you only want to process a few files from the "all data" folder, set these values, and RELAX will just process the selection of your files that you set (from the first file you set in the list to the last you set).
+If you only want to process a few files from the "all data" folder, set these values, and RELAX will just process the selection of your files that you set (from the first file you set in the list to the last you set). Note that if you specify more files to clean here than are in your data folder, RELAX will pop up an error when it tries to find a file that doesn't exist. 
 
 ### Compute Metrics?
 Set this to compute metrics, on either raw data or the cleaned data or both (this adds time to your algorithm, but not much, and these can be useful to report in your supplementary materials to characterize how your data might have been affected by artifacts or how effective the cleaning was).
