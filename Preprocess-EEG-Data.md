@@ -99,3 +99,16 @@ Set this to compute metrics, on either raw data or the cleaned data or both (thi
 
 ### Save intermediate steps
 This sets RELAX to save files after the extreme artifact rejection only, or after the first, second, and third round of MWF cleaning. It can be useful to help with debugging if necessary.
+
+### RELAX outputs
+RELAX outputs cleaned continuous EEG files that are re-referenced to the robust average (they can be re-referenced to another referencing montage from this point if desired). RELAX also outputs a number of files to the "RELAXProcessed" folder. These include:
+
+1) CleanedMetrics (where your cleaned metrics are stored).
+2) ProcessingStatistics_wICA / ProcessingStatistics_ICA (which contains notes about any issues with the ICA, and the proportion of the components defined as artifacts). 
+3) ProcessingStatisticsRoundOne to Three (contains notes about the MWF cleaning performance)
+4) RawMetrics (if you selected to compute metrics on your raw data, they will be stored here)
+5) RELAX_cfg (these are the options you used to process the files)
+6) RELAX_issues_to_check (contains a list of issues that infrequently occur when cleaning data with RELAX, usually if the raw data is very noisy. We suggest checking this file and inspecting the raw and cleaned data to see if these issues indicate a file should be excluded)
+7) RELAXProcessingExtremeRejectionsAllParticipants (contains a list of the details of the extreme outlying data that was rejected for each participant).
+
+Note that if you have run RELAX twice, and have changed some of the parameter settings in your second run, RELAX may throw an error when it goes to save these files. We recommend using separate folders for runs of RELAX with different settings to avoid this issue.
