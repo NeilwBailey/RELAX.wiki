@@ -2,6 +2,20 @@
 
 RELAX can be installed by downloading the .zip file from the GitHub release, then unzipping this file into your EEGLAB plugins folder (eg. D:\Data_Analysis\Analysis_Tools_and_Software\eeglab_2021_1\plugins). Alternatively, RELAX can be installed from the EEGLAB manage extensions menu (File > Manage EEGLAB extensions > search for RELAX).
 
+### Installing Dependencies
+
+You will also need to install a few necessary dependencies to allow RELAX to work:
+
+1) EEGLAB (RELAX runs within this toolbox): https://sccn.ucsd.edu/eeglab/index.php
+2) The PREP pipeline: http://vislab.github.io/EEG-Clean-Tools/ and unzip into your EEGLAB plugins folder, or install via the EEGLAB extension menu.
+3) Fieldtrip: https://www.fieldtriptoolbox.org/ and unzip into your EEGLAB plugins folder, or install via the EEGLAB extension menu.
+
+And a few optional dependencies:
+
+1) The MWF Toolbox: https://github.com/exporl/mwf-artifact-removal and unzip into your EEGLAB plugins folder (you can use RELAX without installing this toolbox if you do not wish to use Multiple Wiener Filtering to clean your data).
+2) FastICA: http://research.ics.aalto.fi/ica/fastica/code/dlcode.shtml and unzip into your EEGLAB plugins folder (you can use RELAX without installing this FastICA if you do not wish to use wICA or ICA to clean your data, or you would prefer to use another ICA algorithm).
+3) AMICA or cudaICA. AMICA is slow, but previous research has demonstrated it to be more effective at detecting dipolar independent components than other ICA methods. Our research did not show it was advantageous to use for cleaning however. We recommend installing it from the EEGLAB extension menu. cudaICA is a very fast version of the extended infomax ICA algorithm. We found it to be the best performer out of the ICA algorithms, but it can be difficult to install and requires an NVidia graphics card. Instructions for installing it can be found at: https://sccn.ucsd.edu/wiki/Makoto%27s_useful_EEGLAB_code
+
 Once RELAX is in the EEGLAB plugins folder, you should be able to access the RELAX functions from the EEGLAB menu as per the image below:
 
 ![RELAX_Menu_Location](https://user-images.githubusercontent.com/26864768/159115821-2aa6f369-93ed-4013-af28-8226e41ac657.jpg)
