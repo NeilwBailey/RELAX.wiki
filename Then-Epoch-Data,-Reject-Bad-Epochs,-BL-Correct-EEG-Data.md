@@ -56,3 +56,16 @@ Including the triggers in the regression design allows the regression to subtrac
 These parameters can be set to reject epochs that show outlier distributions, kurtosis, or absolute voltages even after the data has been cleaned. Note that we wonder if the absolute voltage threshold of 60 microvolts might be too stringent (perhaps catching some alpha activity), and suggest that perhaps 80 microvolts would be better.
 
 Also note that you can select whether to reject epochs that are still contaminated by muscle here (or not), and select the slope threshold. If you are performing a study where it is vital to exclude muscle activity (for example, looking at gamma oscillations), then this might be important. Otherwise, it might be worth checking how severe the muscle artifacts are from the cleaning metrics provided by the preprocessing function. If they are not severe, it might be better not to risk deleting useful data.
+
+### Output files
+The epoching step of RELAX outputs epoched files that are ready for analysis.
+
+It also outputs a graph of the logged median voltage shift across all epochs for each participant, with outlier boundaries marked. This is useful to inspect, as it can indicate a file that might have contained no useful data (it caught the one file that only had corrupted data in our test runs).
+
+Lastly, it outputs the following files:
+
+1) EpochRejections (data on how many epochs were rejected out of the total epochs, which should be reported in manuscripts).
+2) OutlierParticipantsToManuallyCheck (this is a list of which participants show logged median voltages that are outliers compared to the other participants. It is worth inspecting these files in case they show corrupted data that should be excluded).
+3) RELAX_epoching_cfg (these are the settings you used to process these files).
+
+Note that similar to the Preprocessing step, if you run RELAX twice, and have changed some of the parameter settings between runs, RELAX can throw an error when saving these files. We recommend using different folders for runs of RELAX with different parameter settings.
