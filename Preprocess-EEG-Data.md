@@ -4,6 +4,8 @@ When you select "Preprocess EEG data", RELAX allows you to set a number of param
 
 Please note that the default parameters were rigorously tested in our studies of RELAX's EEG cleaning performance, and determined to be optimal for the widest range of applications. Unless you have a specific justification for using other settings, we recommend using the default parameters.
 
+Please also note that beta options are now available. These options have not been rigorously tested, but may provide improved cleaning performance. In particular, we recommend selecting "no" to the option to low pass filter data before MWF cleaning. Low pass filtering prior to MWF cleaning increases the chance of rank deficiencies (as it likely creates temporal dependencies across timepoints). As such, avoiding low pass filtering before MWF cleaning (and just applying it before wICA cleaning) allows for higher MWF delay periods (we've tested delay periods of up to 30), which should in theory lead to better cleaning performance (however, higher delay periods can require much more processing power, so delay periods of ~16 may be more appropriate).
+
 Also note that you can set these parameters and run RELAX from within a MATLAB script, by opening the template "RELAX_SET_PARAMETERS_AND_RUN.m". This method enables you to access more options in addition to those found in the GUI (this may not be necessary, and is recommended only for individuals who are more experienced with MATLAB and EEG preprocessing).
 
 The image below depicts the parameter setting window available prior to running RELAX, with an explanation for each of the parameters provided below:
@@ -99,6 +101,16 @@ Set this to compute metrics, on either raw data or the cleaned data or both (thi
 
 ### Save intermediate steps
 This sets RELAX to save files after the extreme artifact rejection only, or after the first, second, and third round of MWF cleaning. It can be useful to help with debugging if necessary.
+
+### Beta options:
+
+Note that options have only been informally tested, but may provide improved cleaning performance. 
+
+We recommend selecting "no" to the option to low pass filter data before MWF cleaning. Low pass filtering prior to MWF cleaning increases the chance of rank deficiencies (as it likely creates temporal dependencies across timepoints). As such, avoiding low pass filtering before MWF cleaning (and just applying it before wICA cleaning) allows for higher MWF delay periods (we've tested delay periods of up to 30), which should in theory lead to better cleaning performance (however, higher delay periods can require much more processing power, so delay periods of ~16 may be more appropriate).
+
+When data is not low pass filtered prior to MWF cleaning, using EEGLAB's filter is possible without striking rank deficiencies in the MWF cleaning, so we have now provided the option to use EEGLAB's filter instead of Butterworth filtering.
+
+The option to use Zapline Plus rather than Butterworth filtering as a method to address 50 or 60Hz line noise is now available. Zapline Plus seems to be very effective at addressing line noise without removing brain activity around the line noise frequencies. However, note that you used an online notch filter, Zapline Plus is not likely to be appropriate for your data. Also note that the authors of Zapline Plus recommend against it's use with data sampled >250Hz.
 
 ### RELAX outputs
 RELAX outputs cleaned continuous EEG files that are re-referenced to the robust average (they can be re-referenced to another referencing montage from this point if desired). RELAX also outputs a number of files to the "RELAXProcessed" folder. These include:
