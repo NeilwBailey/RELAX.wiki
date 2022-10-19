@@ -9,13 +9,14 @@ You will also need to install a few necessary dependencies to allow RELAX to wor
 1) EEGLAB (RELAX runs within this toolbox): https://sccn.ucsd.edu/eeglab/index.php
 2) The PREP pipeline: http://vislab.github.io/EEG-Clean-Tools/ and unzip into your EEGLAB plugins folder, or install via the EEGLAB extension menu.
 3) Fieldtrip: https://www.fieldtriptoolbox.org/ and unzip into your EEGLAB plugins folder, or install via the EEGLAB extension menu.
-4) MATLAB's wavelet toolbox, which can be installed from within MATLAB by clicking the "Add-ons" button in the toolbar at the top of the window, and searching for "wavelet toolbox" in the search bar of the Add-On explorer window that pops up.
+4) MATLAB's wavelet toolbox and signal processing toolbox, which can be installed from within MATLAB by clicking the "Add-ons" button in the toolbar at the top of the window, and searching for "wavelet toolbox" and "signal processing toolbox" in the search bar of the Add-On explorer window that pops up.
 
 And a few optional dependencies:
 
 1) The MWF Toolbox: https://github.com/exporl/mwf-artifact-removal and unzip into your EEGLAB plugins folder (you can use RELAX without installing this toolbox if you do not wish to use Multiple Wiener Filtering to clean your data).
 2) FastICA: http://research.ics.aalto.fi/ica/fastica/code/dlcode.shtml and unzip into your EEGLAB plugins folder (you can use RELAX without installing this FastICA if you do not wish to use wICA or ICA to clean your data, or you would prefer to use another ICA algorithm).
 3) AMICA or cudaICA. AMICA is slow, but previous research has demonstrated it to be more effective at detecting dipolar independent components than other ICA methods. Our research did not show it was advantageous to use for cleaning however. We recommend installing it from the EEGLAB extension menu. cudaICA is a very fast version of the extended infomax ICA algorithm. We found it to be the best performer out of the ICA algorithms, but it can be difficult to install and requires an NVidia graphics card. Instructions for installing it can be found at: https://sccn.ucsd.edu/wiki/Makoto%27s_useful_EEGLAB_code
+4) ICLabel, which can be installed via EEGLAB by clicking the following: "File" > "Manage EEGLAB Extensions"
 
 ### Running RELAX
 
