@@ -9,6 +9,7 @@ You will also need to install a few necessary dependencies to allow RELAX to wor
 1) EEGLAB (RELAX runs within this toolbox): https://sccn.ucsd.edu/eeglab/index.php
 2) The PREP pipeline: http://vislab.github.io/EEG-Clean-Tools/ and unzip into your EEGLAB plugins folder, or install via the EEGLAB extension menu.
 3) Fieldtrip: https://www.fieldtriptoolbox.org/ and unzip into your EEGLAB plugins folder, or install via the EEGLAB extension menu.
+4) MATLAB's wavelet toolbox, which can be installed from within MATLAB by clicking the "Add-ons" button in the toolbar at the top of the window, and searching for "wavelet toolbox" in the search bar of the Add-On explorer window that pops up.
 
 And a few optional dependencies:
 
