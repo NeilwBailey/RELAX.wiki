@@ -10,9 +10,14 @@ Also note that you can set these parameters and run RELAX from within a MATLAB s
 
 The image below depicts the parameter setting window available prior to running the default version of RELAX. Below that is an image depicting the parameter setting window available for the beta version of RELAX, which contains a few additional options. Some of these options enable RELAX to clean data with unusual characteristics outside of our test cases (eg. low-pass filtering out alpha before blink detection in case participants have high power alpha in frontal electrodes), some options provide the user with additional options in case they prefer alternative methods (eg. using EEGLAB's filter or zapline plus to remove line noise), and we think some options may improve performance (eg. avoiding the low pass filter prior to the MWF cleaning which allows for higher MWF delay periods, the use of PICARD-O as the ICA algorithm). An explanation for each of the parameters is provided below the images.
 
+### RELAX original version parameter options
+
 ![image](https://user-images.githubusercontent.com/26864768/159115351-c96b3c07-d31a-4567-9bd9-2615f6bf35e3.png)
 
-![RELAX_default_settings](https://user-images.githubusercontent.com/26864768/228150632-be298627-c756-4dc6-8a09-e57fb76c9420.jpg)
+### RELAX beta version parameter options:
+
+![RELAX_default_settings](https://user-images.githubusercontent.com/26864768/228152221-8b32b70f-d519-4029-a9fe-548099611624.jpg)
+
 
 ### Raw Data Folder 
 Here you should specify the folder where the raw data you want to clean is located. RELAX will clean the files within this folder (as long as they are EEGLAB formatted files - .set). Note that if you need to recode stimuli or response triggers (for example, changing the trigger to specify whether the response was correct or not), you should perform this recoding before cleaning the data with RELAX (RELAX removes extreme outlying periods from the data, so recoding the triggers after cleaning with RELAX may lead to inaccuracies).
