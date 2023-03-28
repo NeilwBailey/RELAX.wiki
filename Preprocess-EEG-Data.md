@@ -12,11 +12,11 @@ The image below depicts the parameter setting window available prior to running 
 
 ### RELAX original version parameter options:
 
-![image](https://user-images.githubusercontent.com/26864768/159115351-c96b3c07-d31a-4567-9bd9-2615f6bf35e3.png)
+![RELAX_default_settings](https://user-images.githubusercontent.com/26864768/228232120-53573212-41e4-4761-9989-09e656f170c8.jpg)
 
 ### RELAX beta version parameter options:
 
-![RELAX_default_settings2](https://user-images.githubusercontent.com/26864768/228152616-2736336c-7c5d-49d3-86af-7e37c368131e.jpg)
+![RELAX_default_settings2](https://user-images.githubusercontent.com/26864768/228232182-fe953d62-e36f-4112-b4f6-2f50dcda38cd.jpg)
 
 ### Raw Data Folder 
 Here you should specify the folder where the raw data you want to clean is located. RELAX will clean the files within this folder (as long as they are EEGLAB formatted files - .set). Note that if you need to recode stimuli or response triggers (for example, changing the trigger to specify whether the response was correct or not), you should perform this recoding before cleaning the data with RELAX (RELAX removes extreme outlying periods from the data, so recoding the triggers after cleaning with RELAX may lead to inaccuracies).
@@ -120,6 +120,9 @@ If more than this proportion of the data is marked as containing voltage drift a
 
 ### Horizontal eye movement threshold for MWF cleaning:
 How many MAD from the median in voltage shift should both horizontal eye movement affected electrodes show (in the opposite direction from one another) before these are marked as containing horizontal eye movements.
+
+### Interpolate rejected electrodes back into data after cleaning?:
+If you select 'yes' here, the electrodes that were rejected as part of cleaning by RELAX will be interpolated back into the data using spherical spline interpolation before being saved. If you select 'no', the data will be saved without the electrodes that were rejected (you can still apply this rejected electrode interpolation later, for example using RELAX epoching).
 
 ### File numbers to process this session:
 Set these values as: [X Y], where X = the first file you want to process, and Y = the last file you want to process. RELAX will process the files from your data directory, from the first file you list through to the last file you list, and all files between. Note that if you specify files to clean that are outside of the files Matlab finds in it's list of files from the directory, RELAX will pop up an error when it tries to find a file that doesn't exist. Also note that if you want to process just one file, you can specify: [7 7] so that RELAX just processes the seventh file (for example).
