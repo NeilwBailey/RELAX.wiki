@@ -10,7 +10,7 @@ Also note that you can set these parameters and run RELAX from within a MATLAB s
 
 The image below depicts the parameter setting window available prior to running the default version of RELAX. Below that is an image depicting the parameter setting window available for the beta version of RELAX, which contains a few additional options. Some of these options enable RELAX to clean data with unusual characteristics outside of our test cases (eg. low-pass filtering out alpha before blink detection in case participants have high power alpha in frontal electrodes), some options provide the user with additional options in case they prefer alternative methods (eg. using EEGLAB's filter or zapline plus to remove line noise), and we think some options may improve performance (eg. avoiding the low pass filter prior to the MWF cleaning which allows for higher MWF delay periods, the use of PICARD-O as the ICA algorithm). An explanation for each of the parameters is provided below the images.
 
-### RELAX original version parameter options
+### RELAX original version parameter options:
 
 ![image](https://user-images.githubusercontent.com/26864768/159115351-c96b3c07-d31a-4567-9bd9-2615f6bf35e3.png)
 
