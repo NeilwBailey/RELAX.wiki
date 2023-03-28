@@ -8,9 +8,11 @@ Please also note that beta options are now available. These options have not bee
 
 Also note that you can set these parameters and run RELAX from within a MATLAB script, by opening the template "RELAX_SET_PARAMETERS_AND_RUN.m". This method enables you to access more options in addition to those found in the GUI (this may not be necessary, and is recommended only for individuals who are more experienced with MATLAB and EEG preprocessing).
 
-The image below depicts the parameter setting window available prior to running RELAX, with an explanation for each of the parameters provided below:
+The image below depicts the parameter setting window available prior to running the default version of RELAX. Below that is an image depicting the parameter setting window available for the beta version of RELAX, which contains a few additional options. Some of these options enable RELAX to clean data with unusual characteristics outside of our test cases (eg. low-pass filtering out alpha before blink detection in case participants have high power alpha in frontal electrodes), some options provide the user with additional options in case they prefer alternative methods (eg. using EEGLAB's filter or zapline plus to remove line noise), and we think some options may improve performance (eg. avoiding the low pass filter prior to the MWF cleaning which allows for higher MWF delay periods, the use of PICARD-O as the ICA algorithm). An explanation for each of the parameters is provided below the images.
 
 ![image](https://user-images.githubusercontent.com/26864768/159115351-c96b3c07-d31a-4567-9bd9-2615f6bf35e3.png)
+
+![RELAX_default_settings](https://user-images.githubusercontent.com/26864768/228150632-be298627-c756-4dc6-8a09-e57fb76c9420.jpg)
 
 ### Raw Data Folder 
 Here you should specify the folder where the raw data you want to clean is located. RELAX will clean the files within this folder (as long as they are EEGLAB formatted files - .set). Note that if you need to recode stimuli or response triggers (for example, changing the trigger to specify whether the response was correct or not), you should perform this recoding before cleaning the data with RELAX (RELAX removes extreme outlying periods from the data, so recoding the triggers after cleaning with RELAX may lead to inaccuracies).
@@ -83,7 +85,10 @@ Sets the likelihood that the data contains blinks. If the data is likely to cont
 ### Blink affected electrodes:
 Specifies which electrodes will have been affected by blinks. Set frontal electrodes near the eyes here. These electrodes are averaged then voltage deviations in this average exceeding a certain threshold are marked as blinks.
 
-_**Note that the blink affected electrodes parameter is case sensitive. The defaults use capitalised electrode labels, which works for Neuroscan systems. However, other systems such as Brain Products include some electrode labels that have lower case letters (eg. Fp1, Fp2). Check your data and set the electrode labels here to match your system, otherwise RELAX may not detect the electrodes you are trying to specify.**_ 
+_**Check your data and set the electrode labels here to match your system, otherwise RELAX may not detect the electrodes you are trying to specify.**_ 
+
+### 6Hz low pass filter before blink detection?:
+Some researchers have sent us files that contain large alpha oscillations in frontal electrodes. This influences RELAX's setting of the blink detection threshold (which is based on a large voltage deflection compared to the inter-quartile range of the averaged frontal electrodes). As a result, RELAX does not detect blinks in some of these files. A quick and effective fix for this seems to be to low pass filter the data at 6Hz (removing the alpha activity) prior to calculating the blink threshold (this low pass filter is only used to detect the blinks, your output data will still be filtered at your overall settings, eg. 0.25 to 80Hz). Note that the 6Hz low pass filter to detect blinks is only necessary in a small minority of cases, and the default settings work well for the vast majority of files. 
 
 ### Left and Right sided HEOG electrodes:
 Specifies horizontal eye movement affected electrodes. Specify these in order from most preferred to least preferred. Because these electrodes are also commonly affected by muscle activity, they are more often removed than other electrodes. Specifying a reasonable list of these electrodes allows RELAX to move to using the next electrode on the list if the first electrode in the list is not available. RELAX checks whether voltages at each of these electrodes shifts by X MAD from the median (set below), with voltage shifts in the opposite direction on the opposite side of the head. If this threshold is exceeded for a certain amount of time, the period is marked as containing a horizontal eye movement.
