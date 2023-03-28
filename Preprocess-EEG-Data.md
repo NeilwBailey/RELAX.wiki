@@ -16,8 +16,7 @@ The image below depicts the parameter setting window available prior to running 
 
 ### RELAX beta version parameter options:
 
-![RELAX_default_settings](https://user-images.githubusercontent.com/26864768/228152221-8b32b70f-d519-4029-a9fe-548099611624.jpg)
-
+![RELAX_default_settings2](https://user-images.githubusercontent.com/26864768/228152616-2736336c-7c5d-49d3-86af-7e37c368131e.jpg)
 
 ### Raw Data Folder 
 Here you should specify the folder where the raw data you want to clean is located. RELAX will clean the files within this folder (as long as they are EEGLAB formatted files - .set). Note that if you need to recode stimuli or response triggers (for example, changing the trigger to specify whether the response was correct or not), you should perform this recoding before cleaning the data with RELAX (RELAX removes extreme outlying periods from the data, so recoding the triggers after cleaning with RELAX may lead to inaccuracies).
