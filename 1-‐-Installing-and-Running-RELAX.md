@@ -9,7 +9,7 @@ You will also need to install a few necessary dependencies to allow RELAX to wor
 1) EEGLAB (RELAX runs within this toolbox): https://sccn.ucsd.edu/eeglab/index.php
 2) The PREP pipeline: http://vislab.github.io/EEG-Clean-Tools/ and unzip into your EEGLAB plugins folder, or install via the EEGLAB extension menu.
 3) Fieldtrip: https://www.fieldtriptoolbox.org/ and unzip into your EEGLAB plugins folder, or install via the EEGLAB extension menu.
-4) MATLAB's wavelet toolbox and signal processing toolbox, which can be installed from within MATLAB by clicking the "Add-ons" button in the toolbar at the top of the window, and searching for "wavelet toolbox" and "signal processing toolbox" in the search bar of the Add-On explorer window that pops up.
+4) MATLAB's wavelet toolbox and signal processing toolbox, which can be installed from within MATLAB by clicking the "Add-ons" button in the toolbar at the top of the window, and searching for "wavelet toolbox" and "signal processing toolbox" in the search bar of the Add-On explorer window that pops up. Additionally, I have recently been informed that some of the bad electrode and bad epoch rejection steps may not be implemented if the image processing toolbox is not installed (potentially the extreme muscle activity and extreme drift detections are not implemented). I haven't been able to confirm this yet, but if you get a message that the image processing toolbox isn't installed, then it may be that these steps aren't being implemented. You can solve this issue by installing the image processing toolbox. 
 
 And a few other dependencies to implement RELAX as described in our study:
 
