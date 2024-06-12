@@ -12,40 +12,38 @@ Also note that you can set these parameters and run RELAX from within a MATLAB s
 
 The image below depicts the parameter setting window available prior to running the default version of RELAX. Below that is an image depicting the parameter setting window available for the beta version of RELAX, which contains a few additional options. Some of these options enable RELAX to clean data with unusual characteristics outside of our test cases (eg. low-pass filtering out alpha before blink detection in case participants have high power alpha in frontal electrodes), some options provide the user with additional options in case they prefer alternative methods (eg. using EEGLAB's filter or zapline plus to remove line noise), and we think some options may improve performance (eg. avoiding the low pass filter prior to the MWF cleaning which allows for higher MWF delay periods, the use of PICARD-O as the ICA algorithm). An explanation for each of the parameters is provided below the images.
 
-### RELAX original version parameter options:
+### RELAX parameter options:
 
-![RELAX_default_settings](https://user-images.githubusercontent.com/26864768/228232120-53573212-41e4-4761-9989-09e656f170c8.jpg)
-
-### RELAX beta version parameter options:
-
-![RELAX_default_settings_1 1 4](https://github.com/NeilwBailey/RELAX/assets/26864768/a257a966-50aa-45da-94a4-ee54a49098e8)
-
+![RELAX 2 0 0 gui](https://github.com/NeilwBailey/RELAX/assets/26864768/02d33e4b-4faf-44bc-955f-f64fb8509d85)
 
 ### Raw Data Folder 
 Here you should specify the folder where the raw data you want to clean is located. RELAX will clean the files within this folder (as long as they are EEGLAB formatted files - .set). Note that if you need to recode stimuli or response triggers (for example, changing the trigger to specify whether the response was correct or not), you should perform this recoding before cleaning the data with RELAX (RELAX removes extreme outlying periods from the data, so recoding the triggers after cleaning with RELAX may lead to inaccuracies).
 
-### File to Clean
-If you would like to clean only one file, specify the file name (including the .set) here. Otherwise, RELAX will clean multiple files.
-
 ### Cap Location File
 Here you should specify the file that contains the EEG coordinates that match your EEG cap. If the correct electrode locations are already in your EEG files, you can leave this blank.
 
+### Files to process:
+Set these values as: [X Y], where X = the number of the first file you want to process, and Y = the number of the last file you want to process (in the order that Matlab's directory function will list the files within the specified raw data folder). RELAX will process the files from your data directory, from the first file you list through to the last file you list, and all files between. Also note that if you want to process just one file, you can specify: [7 7] so that RELAX just processes the seventh file (for example).
+
 ### Electrodes to Exclude
-EEG data are commonly recorded with extra electrodes (for example EOG electrodes, mastoid electrodes, ECG electrodes). Here you should list the electrodes that you do not want to include in the cleaning. Note that RELAX was not designed to include EOG (eye) electrodes or ECG electrodes, so these should be removed. Mastoid / earlobe electrodes were also not included when RELAX was designed. We note that ICLabel was not trained on data that included mastoid / earlobe electrodes, so while we suspect RELAX would cope with these electrodes, it may reduce performance, and we recommend removing all but scalp electrodes unless absolutely necessary.
+EEG data are commonly recorded with extra electrodes (for example EOG electrodes, mastoid electrodes, ECG electrodes). Here you should list the electrodes that you do not want to include in the cleaning. Note that RELAX was not designed to include EOG (eye) electrodes or ECG electrodes, so these should be removed. Mastoid / earlobe / nose electrodes were also not included when RELAX was designed. We note that ICLabel was not trained on data that included mastoid / earlobe / nose electrodes, so while we suspect RELAX might cope with these electrodes, it may reduce performance (or will throw an error if you don't have the electrode locations), and we recommend removing all but scalp electrodes unless absolutely necessary.
 
-### Downsample data (beta version only)
-If you need to downsample the data, you can do so by selecting this option. Downsampling reduces the number of samples per second in the data, which can make processing faster and data files smaller, but can reduce the accuracy of outcomes for some analysis types (although sampling rates of ~250Hz are probably sufficient for most analyses). Select 'yes' to downsample your data, and type in the new sample rate that you would like your data to be downsampled to. Downsampling is applied after low pass filtering (which is important to avoid anti-aliasing artifacts). RELAX automatically enforces low pass filtering prior to downsampling to ensure mistakes are not made here, so even if the user selects 'no' for the option 'Low pass filter before MWF?', data will be low pass filtered before downsampling (and before MWF cleaning). Fortunately, downsampling also seems to resolve the rank issues that occur if low pass filtering is applied prior to the MWF cleaning (discussed further below), so this is not an issue.
+### Line Noise Frequency
+Specify the frequency at which your power mains oscillates, so this frequency can be filtered out of the data (or corrected by zapline plus). For example, in Australia the power grid alternates at 50Hz, which often adds an artifact to the data at this frequency, so 50Hz should be specified for removal. In the USA, the power grid alternates at 60Hz, so this frequency should be specified for removal.
 
-Note here, however, that if you are using zapline plus, downsampling can be applied before zapline plus is applied (which is the method implemented in RELAX).
+### Downsample data
+If you need to downsample the data, you can do so by selecting this option. Downsampling reduces the number of samples per second in the data, which can make processing faster and data files smaller, but can reduce the accuracy of outcomes for some analysis types (although sampling rates of ~250Hz are probably sufficient for most analyses). Select 'yes' to downsample your data, and type in the new sample rate that you would like your data to be downsampled to. Downsampling is applied after low pass filtering (which is important to avoid anti-aliasing artifacts). RELAX automatically enforces low pass filtering prior to downsampling to ensure mistakes are not made here, so data will be low pass filtered before downsampling (and before MWF cleaning if that is applied). Fortunately, downsampling also seems to resolve the rank issues that occur if low pass filtering is applied prior to the MWF cleaning (discussed further below), so this is not an issue.
+
+Note here, however, that if you are using zapline plus to address your 50Hz or 60Hz line noise, downsampling can be applied before zapline plus is applied (which is the method implemented in RELAX).
+
+### Compute cleaning metrics?
+Set this to compute metrics (blink amplitude ratio, proportion of data affected by muscle activity and strength of muscle activity, signal to noise ratios and artifact reduction ratios), on either raw data or the cleaned data or both (this adds time to the RELAX algorithm, but not much, and these can be useful to report in your supplementary materials to characterize how your data might have been affected by artifacts or how effective the cleaning was).
 
 ### Bandpass Filter
-RELAX uses Butterworth filtering (by default) to remove very low and very high frequency voltage shifts. Here you should specify the cutoff frequencies, such that only frequencies between these values are passed through the filter (and frequencies below the lower cutoff and above the upper cutoff are removed). Note that if you are studying event-related potentials (ERPs), it is better to have the high pass cutoff at 0.25Hz or lower (as ERPs are influenced by slow wave oscillations below 1Hz). Alternatively, if you are not examining ERPs or oscillations near 1Hz, it is better to have the high pass cutoff at 1Hz, as we found that Multiple Wiener Filtering is better at cleaning artifacts with this setting, and previous research has demonstrated that independent component analysis (ICA) performs better when data is high pass filtered at 1Hz.
+RELAX uses Butterworth filtering (by default) to remove very low and very high frequency voltage shifts. Here you should specify the cutoff frequencies, such that only frequencies between these values are passed through the filter to be included in your cleaned data (and frequencies below the lower cutoff and above the upper cutoff are removed). Note that if you are studying event-related potentials (ERPs), traditional wisdom suggests it is better to have the high pass cutoff at 0.25Hz or lower (as ERPs are influenced by slow wave oscillations below 1Hz). However, our recent pre-print, and also a study by Arnaud Delorme (2023 - https://doi.org/10.1038/s41598-023-27528-0) suggests that ERP effect sizes are actually larger when data are high-pass filtered at 0.5Hz to 1Hz. If you are not examining ERPs or oscillations near 1Hz, it is better to have the high pass cutoff at 1Hz, as we found that Multiple Wiener Filtering is better at cleaning artifacts with this setting, and previous research has demonstrated that independent component analysis (ICA) performs better when data are high pass filtered at 1Hz (Winkler et al., 2015 - https://doi.org/10.1109/embc.2015.7319296).
 
 ### Low pass filter before MWF? (beta only)
 MWF uses a delay period, which causes it to take into account multiple timepoints on either side of each sample when constructing it's artifact and clean data templates. If low pass filtering is applied prior to MWF cleaning, a temporal dependency is created between neighbouring timepoints. This causes eigenvector deficiencies in the MWF cleaning. In the original (default) version of RELAX, we addressed this by limiting the delay period to 8 (and reducing it if eigenvector deficiencies occurred). However, if low pass filtering is only applied after the MWF cleaning (and before the ICA), then delay periods of >25 are possible (depending on computing power). This is likely to lead to better cleaning performance (as demonstrated by Somers et al. 2018, in their original MWF cleaning paper). However, we have not formally tested the point with RELAX.
-
-### Line Noise Frequency
-Specify the frequency at which your power mains oscillates, so this frequency can be filtered out of the data. For example, in Australia the power grid alternates at 50Hz, which often adds an artifact to the data at this frequency, so 50Hz should be specified for removal. In the USA, the power grid alternates at 60Hz, so this frequency should be specified for removal.
 
 ### Bandpass filter type (RELAX_beta only):
 You can select between Butterworth filtering or EEGLAB's default filter.
@@ -131,12 +129,6 @@ How many MAD from the median in voltage shift should both horizontal eye movemen
 
 ### Interpolate rejected electrodes back into data after cleaning?:
 If you select 'yes' here, the electrodes that were rejected as part of cleaning by RELAX will be interpolated back into the data using spherical spline interpolation before being saved. If you select 'no', the data will be saved without the electrodes that were rejected (you can still apply this rejected electrode interpolation later, for example using RELAX epoching).
-
-### File numbers to process this session:
-Set these values as: [X Y], where X = the first file you want to process, and Y = the last file you want to process. RELAX will process the files from your data directory, from the first file you list through to the last file you list, and all files between. Note that if you specify files to clean that are outside of the files Matlab finds in it's list of files from the directory, RELAX will pop up an error when it tries to find a file that doesn't exist. Also note that if you want to process just one file, you can specify: [7 7] so that RELAX just processes the seventh file (for example).
-
-### Compute Metrics?
-Set this to compute metrics, on either raw data or the cleaned data or both (this adds time to your algorithm, but not much, and these can be useful to report in your supplementary materials to characterize how your data might have been affected by artifacts or how effective the cleaning was).
 
 ### Save intermediate steps
 This sets RELAX to save files after the extreme artifact rejection only, or after the first, second, and third round of MWF cleaning. It can be useful to help with debugging if necessary.
