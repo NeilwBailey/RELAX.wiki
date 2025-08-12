@@ -1,12 +1,14 @@
-Once you have cleaned the EEG data, you can epoch the data (either around your triggers, or into set time periods if resting-state data were recorded). Typically, these epochs are checked for any final outliers (which might reflect inadequately cleaned artifacts in those epochs), and these are removed. Then if the data are stimulus or response locked data, the epochs are baseline corrected (to a period shortly before the stimulus or response), which removes the remaining influence of any voltage offsets from the epochs (helpful when computing event-related potentials, which can be adversely affected by severe voltage drift that lasts across the entire epoch, an issue that is alleviated by baseline correction).
+Once you have cleaned the EEG data, you can epoch the data (either around your triggers, or into set time periods if resting-state data were recorded). Typically, these epochs are checked for any final outliers (which might reflect inadequately cleaned artifacts in those epochs), and epochs containing outlying data are removed. Then if the data are stimulus or response locked data, the epochs are baseline corrected (to a period shortly before the stimulus or response), which removes the remaining influence of any voltage offsets from the epochs (helpful when computing event-related potentials, which can be adversely affected by severe voltage drift that lasts across the entire epoch, an issue that is alleviated by baseline correction).
 
 As with the data preprocessing step, RELAX has a number of parameters that can be set when epoching the data:
 
-![RELAX_Epoching_Menu](https://user-images.githubusercontent.com/26864768/160067743-8dd5a9fe-d27a-4f0f-88b2-06a058ed2d61.jpg)
+![RELAX_epoching_parameter_setting_image](https://github.com/user-attachments/assets/bc6c1a0e-9870-4ec3-b25c-56bc2c06287b)
 
-
-### Cleaned data folder:
+### Data folder:
 Specify the folder where your cleaned data is saved. RELAX will load this data for epoching.
+
+### Data organisation format:
+Set here whether all data are contained in a single folder (if so, set the previous Data Folder setting to the data containing the cleaned data), or whether data are in BIDS format (a sub-folder for each participant). If data are in BIDS format, RELAX assumes that additional subfolders exist for the cleaned data (a subfolder called "RELAXProcessed" and "Cleaned_Data"), and that cleaned files have the suffix "_RELAX.set" at the end. So if you epoch your BIDS formatted data from the GUI, it will need to have been cleaned by RELAX and in this format. If not, you can adjust the RELAX_EPOCH_CLEAN_DATA_FOR_ANALYSIS.m function to suit your data format, and epoch your data from that code.
 
 ### Interpolate rejected electrodes:
 RELAX took a record of the electrodes that it deleted during cleaning (because these electrodes showed extreme outlying data for more than the threshold you selected). Set this option to yes to interpolate the electrodes back into the data (most analysis methods that include all electrodes require that all participants have the same number of electrodes, so this can be important).
@@ -23,10 +25,10 @@ If you have data recorded during a behavioural/cognitive task, you will hopefull
 ### Period to epoch:
 Set the time period around the trigger to epoch in seconds (-0.5 to 1 seconds around triggers for studies of ERPs is typical. Longer periods can be important if computing power in lower frequencies or performing connectivity analyses).
 
-### Remove other triggers:
+### Delete other triggers? (necessary for regression BL method)
 Set this to yes to delete all triggers other than those you have listed in the previous option. If you are using RELAX's regression baseline correction approach, this is necessary for valid function.
 
-### Baseline correction method:
+### Baseline (BL) correction method:
 You can select the regression baseline correction method here (recommended). This method removes the influence of the mean baseline period by regressing it out of the data (explained in Alday, P. M. (2019). How much baseline correction do we need in ERP research? Extended GLM model can replace baseline correction while lifting its limits. Psychophysiology, 56(12), e13451). 
 
 You can also choose no baseline subtraction (this might be used when no voltage drift is expected, for example if you have high-pass filtered the data at 1Hz).
@@ -37,15 +39,15 @@ You can also choose a traditional subtraction baseline correction method (where 
 The specific baseline period you want to average across and remove the influence of in the active period in the data. Note that this is set in milliseconds, unlike the epoch length option earlier. It is also important to note that this entire window must be within the time periods available in your epoch, otherwise the baseline correction will replace all of your data with NaNs.
 
 ### Regression BL correction design:
-Number of within subject factors in your experimental design. For example, in our study we had participants complete an emotional Go Nogo task. So this design has two factors: Factor 1: Go vs Nogo. Factor 2: happy vs sad. As such, we would specify "2" in this box.
+Number of within subject factors in your experimental design, required if you are using the regression BL method (you can ignore these settings if you are using subtraction BL correction). For example, in our study we had participants complete an emotional Go Nogo task. So this design has two factors: Factor 1: Go vs Nogo. Factor 2: happy vs sad. As such, we would specify "2" in this box.
 
 If participants had just performed a Go Nogo task, it would be a single factor: Go vs Nogo. As such, we would specify "1" in this box.
 
 Alternatively, it could be a simple response task, where participants heard just a single tone, and pressed a button in response to that tone (with comparisons only made between groups). In this case, we would specify "0" in this box (no factors).
 
-Note that for more than 2 levels at any factor, or for more complicated designs than 2 x 2 (for example, 2 x 2 x 2 designs), mixed linear modelling should be used to baseline correct the data instead of regressions. Although we hope to make this available in future updates, it is not available in RELAX yet (or in any EEGLAB / MATLAB functions as far as we are aware). Alday (2019) does report the implementation of this approach, coded in Python.
+Note that for more than 2 levels at any factor, or for more complicated designs than 2 x 2 (for example, 2 x 2 x 2 designs), mixed linear modelling should be used to baseline correct the data instead of regressions. This approach is not available in RELAX (or in any EEGLAB / MATLAB functions as far as we are aware). Alday (2019) does report the implementation of this approach, coded in Python.
 
-### Triggers to include in factor 1 level 1 and factor 2, level 1:
+### Triggers to include in F1, L1 and F2, L1:
 In these boxes, the user should specify all triggers to include in level 1 of each of the factors. All triggers that are not listed for level 1 will be included in level 2 of that factor. So to achieve an orthogonal 2 x 2 design, with our Go Nogo task, factor 1 level 1 included all the Go triggers (HappyGo and SadGo). That meant that factor 1, level 2 would include all the Nogo trials (HappyNogo, SadNogo). Factor 2 level 1 would include all the happy trials (HappyGo and HappyNogo), which meant that factor 2 would include all the other trials (SadGo and SadNogo). Hopefully it is clear how this will create a 2 x 2 design, with factor 1 having 2 levels (Go vs Nogo), and factor 2 having 2 levels (happy vs sad), and the interaction being testable.
 
 If only 1 factor is used, only include triggers in the box for factor 1. If no factors are used, leave these boxes blank.
@@ -56,6 +58,9 @@ Including the triggers in the regression design allows the regression to subtrac
 These parameters can be set to reject epochs that show outlier distributions, kurtosis, or absolute voltages even after the data has been cleaned. Note that we wonder if the absolute voltage threshold of 60 microvolts might be too stringent (perhaps catching some alpha activity), and suggest that perhaps 80 microvolts would be better.
 
 Also note that you can select whether to reject epochs that are still contaminated by muscle here (or not), and select the slope threshold. If you are performing a study where it is vital to exclude muscle activity (for example, looking at gamma oscillations), then this might be important. Otherwise, it might be worth checking how severe the muscle artifacts are from the cleaning metrics provided by the preprocessing function. If they are not severe, it might be better not to risk deleting useful data.
+
+### Reject blink or eye movement contaminated epochs?
+If you have kept EOG electrodes in the "Electrodes to keep but not clean" setting within RELAX's cleaning step, you can set this to "yes" and list the HEOG electrodes (as they are labelled in your chanlocs variable in your initial data), a single VEOG electrode. You can set the time window within which to detect eye movements, and set the rejection thresholds for the HEOG and VEOG electrodes separately. For the HEOG rejection threshold, the difference between the two HEOG electrodes is first computed, and that difference is assessed for whether it exceeds the rejection threshold. To test for eye movements, the step-function approach described by Luck (2014 - An introduction to the event-related potential technique) is implemented. This function compares the mean of the preceding 100ms to the mean of the next 100ms for each timepoint, and rejects epochs if the amplitude difference between these means exceeds the thresholds set by the user (using the step function in this way helps reduce the influence of noise in the EOG electrodes). For the users reference, apparently an HEOG difference value of 16 µV reflects 1 degree of horizontal eye movement, so a common HEOG rejection threshold is 32 µV. 
 
 ### Output files
 The epoching step of RELAX outputs epoched files that are ready for analysis.
